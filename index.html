@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Uma surpresa para você 🤍</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Poppins,sans-serif}
+body{overflow:hidden;background:radial-gradient(circle at 50% 10%,#fff 0,#fff7fb 35%,#f5e4ed 100%);color:#624653}
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heart{position:absolute;bottom:-50px;color:#c98ca7;opacity:.7;animation:rise linear forwards;filter:drop-shadow(0 5px 8px #9b597522)}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.spark{position:fixed;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff;animation:spark 4s linear infinite;z-index:1}
+@keyframes spark{from{transform:translateY(105vh);opacity:0}20%{opacity:1}to{transform:translateY(-10vh);opacity:0}}
+.wrap{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:25px}
+.card{width:min(650px,94vw);padding:38px 25px 42px;text-align:center;border-radius:32px;background:#ffffffbd;border:1px solid #fff;backdrop-filter:blur(18px);box-shadow:0 30px 80px #70445722;animation:in 1.2s ease}
+@keyframes in{from{opacity:0;transform:translateY(45px) scale(.95)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#a46f83}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(48px,11vw,78px);color:#815267;margin:12px 0 0}
+.intro{color:#9a7282;font-size:14px;margin:8px auto 25px}
+.game{padding:25px 18px;border-radius:25px;background:linear-gradient(145deg,#fff,#fff6fa);box-shadow:inset 0 0 25px #e9c8d633}
+.instruction{font-family:'DM Serif Display',serif;font-size:22px;color:#754c5e;margin:0 0 20px}
+.envelope{width:230px;height:150px;margin:15px auto 25px;position:relative;cursor:pointer;perspective:700px}
+.env-back{position:absolute;inset:0;background:#e7b8ca;border-radius:12px;box-shadow:0 15px 30px #73455925}
+.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:82px solid #d998b2;transform-origin:top;transition:.8s;z-index:4}
+.paper{position:absolute;left:18px;right:18px;top:16px;height:115px;background:#fffdfd;border-radius:8px;z-index:2;transition:.8s;display:flex;align-items:center;justify-content:center;padding:12px;color:#805368;font-family:'Great Vibes',cursive;font-size:29px}
+.env-front{position:absolute;left:0;right:0;bottom:0;height:78px;background:#dda3ba;clip-path:polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);z-index:3;border-radius:0 0 12px 12px}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .paper{transform:translateY(-72px);z-index:5}
+button{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#b87694,#8c526c);color:#fff;font:500 14px Poppins;cursor:pointer;box-shadow:0 12px 25px #8c526c33;transition:.3s}
+button:hover{transform:translateY(-3px) scale(1.03)}
+#message{display:none;margin:22px auto 0;padding:22px;border-radius:20px;background:#fff;border:1px solid #f0d7e2;animation:pop .8s cubic-bezier(.2,.8,.2,1)}
+#message.show{display:block}
+.msg{font-family:'Great Vibes',cursive;font-size:clamp(40px,9vw,65px);color:#9b5874}
+.sub{font-size:13px;color:#9c7887;margin-top:6px}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(15px)}to{opacity:1;transform:none}}
+.hint{font-size:11px;color:#b08b99;margin-top:18px}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<div class="wrap">
+<main class="card">
+<div class="kicker">uma pequena surpresa 🤍</div>
+<h1>Para você, mãe</h1>
+<div class="intro">Tem uma mensagem escondida aqui...</div>
+
+<section class="game">
+<p class="instruction">💌 Revele a mensagem</p>
+<div class="envelope" id="env" onclick="reveal()">
+<div class="env-back"></div>
+<div class="paper">Abra...</div>
+<div class="flap"></div>
+<div class="env-front"></div>
+</div>
+<button onclick="reveal()">✨ Abrir surpresa</button>
+
+<div id="message">
+<div class="msg">Jhennyfer te ama! 🤍</div>
+<div class="sub">mais do que qualquer cartinha conseguiria explicar.</div>
+</div>
+<div class="hint">Clique no envelope ou no botão para revelar ✨</div>
+</section>
+</main>
+</div>
+<script>
+const env=document.getElementById('env'), message=document.getElementById('message');
+function reveal(){
+ env.classList.add('open');
+ setTimeout(()=>message.classList.add('show'),550);
+ for(let i=0;i<25;i++) setTimeout(createHeart,i*55);
+}
+function createHeart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['♡','♥','🤍','✦'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(14+Math.random()*24)+'px';
+ h.style.animationDuration=(4+Math.random()*4)+'s';
+ document.getElementById('hearts').appendChild(h);
+ setTimeout(()=>h.remove(),9000);
+}
+setInterval(createHeart,650);
+for(let i=0;i<14;i++){
+ const s=document.createElement('i');s.className='spark';
+ s.style.left=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';
+ s.style.animationDuration=(3+Math.random()*4)+'s';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
